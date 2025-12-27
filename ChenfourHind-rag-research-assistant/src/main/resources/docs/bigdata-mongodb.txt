@@ -1,0 +1,204 @@
+# Chapitre 4 — MongoDB
+Auteur : Pr. Zainab OUFQIR
+
+## 1. MongoDB : base de données documentaire
+
+### 1.1 Définition
+MongoDB est un système de gestion de base de données NoSQL (*Not Only SQL*) orienté documents.
+Son nom provient de *Humongous*, soulignant sa capacité à gérer de très grands volumes de données.
+
+### 1.2 Caractéristiques générales
+- Base orientée documents
+- Stockage interne en BSON (Binary JSON)
+- Schéma flexible
+- Scalabilité horizontale native
+- Haute performance pour les applications distribuées
+
+### 1.3 Historique et implémentation
+- Développée en 2007 par la société MongoDB
+- Implémentée principalement en C++ pour des performances élevées
+
+---
+
+## 2. Architecture et structure de MongoDB
+
+### 2.1 Base de données
+La base de données est le conteneur principal qui regroupe les collections, comparable à une bibliothèque contenant plusieurs rayons.
+
+### 2.2 Collections
+Une collection est un ensemble de documents partageant une thématique commune (ex. utilisateurs, produits).  
+Elle est l’équivalent logique d’une table en SQL, sans schéma strict.
+
+### 2.3 Documents
+Le document est l’unité de stockage fondamentale.  
+Il est composé de paires clé–valeur, structurées en JSON côté utilisateur et stockées en BSON en interne.
+
+### 2.4 Schéma flexible
+Les documents d’une même collection peuvent avoir des structures différentes :
+- Ajout ou suppression de champs sans migration
+- Adaptation rapide aux besoins applicatifs
+
+---
+
+## 3. Format BSON et identifiant
+
+### 3.1 BSON
+MongoDB utilise BSON pour :
+- Améliorer les performances
+- Supporter des types complexes (tableaux, documents imbriqués)
+
+### 3.2 Champ _id
+- Champ obligatoire
+- Sert de clé primaire
+- Indexé automatiquement
+
+---
+
+## 4. Indexation dans MongoDB
+
+### 4.1 Rôle des index
+Un index est une structure de données qui accélère les opérations de recherche.
+
+Sans index :
+- Parcours complet de la collection (collection scan)
+
+Avec index :
+- Accès direct aux documents pertinents
+- Réduction significative du temps de réponse
+
+---
+
+## 5. Modélisation des relations
+
+### 5.1 Références
+Les documents contiennent des références vers d’autres documents.
+- Résolution assurée par l’application
+- Adapté aux relations complexes (many-to-many)
+
+### 5.2 Données imbriquées
+Les données associées sont stockées dans le même document.
+- Lecture rapide
+- Une seule requête
+- Risque de duplication
+
+### 5.3 Choix du modèle
+Références recommandées si :
+- Relations complexes
+- Données fréquemment modifiées
+
+Imbrication recommandée si :
+- Relations one-to-one
+- Relations one-to-many fortement liées
+
+---
+
+## 6. Opérations de lecture
+
+### 6.1 Méthode find()
+Permet d’extraire des documents selon des critères et des projections.
+
+Exemple :
+db.collection.find({ "cuisine": "Chinese" })
+
+### 6.2 Comptage et limitation
+- count() : compter les documents
+- limit(n) : limiter le nombre de résultats
+
+### 6.3 Requêtes multi-critères
+Les critères peuvent être imbriqués dans les documents.
+
+### 6.4 Projection
+Permet de sélectionner les champs à retourner.
+
+---
+
+## 7. Filtrage avancé
+
+### 7.1 Opérateurs arithmétiques
+Utilisation d’opérateurs comme :
+- $lt (less than)
+- $gt (greater than)
+
+### 7.2 $elemMatch
+Permet de filtrer les tableaux selon plusieurs conditions simultanées.
+
+### 7.3 distinct
+Retourne les valeurs uniques d’un champ donné.
+
+---
+
+## 8. Opérations d’écriture
+
+### 8.1 Insertion
+- insertOne()
+- insertMany()
+
+### 8.2 Mise à jour
+- updateOne()
+- updateMany()
+Utilisation de l’opérateur $set pour modifier les champs.
+
+### 8.3 Suppression
+- deleteOne()
+- deleteMany()
+
+---
+
+## 9. MapReduce dans MongoDB
+
+### 9.1 Principe
+MapReduce est un paradigme de traitement distribué permettant d’agréger de grands volumes de données.
+
+- Map : émet des paires clé–valeur
+- Reduce : agrège les valeurs par clé
+
+### 9.2 Paramètres principaux
+- out : collection de sortie
+- query : filtre
+- sort : tri
+- limit : nombre maximum de documents
+
+---
+
+## 10. Pipeline d’agrégation (Aggregate)
+
+### 10.1 Principe
+Un pipeline d’agrégation est une suite d’étapes transformant progressivement les données.
+
+### 10.2 Opérateurs principaux
+- $match : filtrage
+- $project : projection
+- $sort : tri
+- $unwind : dénormalisation des tableaux
+- $group : agrégation
+
+### 10.3 Fonctions d’agrégation
+- $avg
+- $sum
+- $min
+- $max
+- $count
+- $push
+- $addToSet
+
+---
+
+## 11. Jointures avec $lookup
+
+### 11.1 Principe
+$lookup permet de réaliser une jointure entre deux collections, similaire au JOIN SQL.
+
+### 11.2 Fonctionnement
+- from : collection cible
+- localField : champ local
+- foreignField : champ distant
+- as : nom du résultat
+
+---
+
+## 12. Cas d’usage de MongoDB
+MongoDB est particulièrement adapté pour :
+- Applications web à grande échelle
+- Données semi-structurées
+- Architectures distribuées
+- Forte charge de lecture/écriture

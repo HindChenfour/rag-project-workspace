@@ -1,0 +1,182 @@
+# Chapitre 5 — MongoDB Replica Set
+Auteur : Pr. Zainab OUFQIR
+
+## 1. Qu’est-ce que la réplication MongoDB
+
+### 1.1 Définition
+La réplication dans MongoDB est un mécanisme qui permet de maintenir plusieurs copies identiques des données sur différents serveurs.
+Elle repose sur la synchronisation continue des données afin d’assurer la redondance et la disponibilité.
+
+### 1.2 Notion de Replica Set
+Un Replica Set est un groupe de serveurs MongoDB coopérant pour conserver le même jeu de données.
+Il constitue la base de la haute disponibilité dans MongoDB.
+
+---
+
+## 2. Pourquoi utiliser la réplication
+
+### 2.1 Haute disponibilité
+La réplication permet un basculement automatique (*failover*) vers un autre serveur en cas de panne du primaire.
+
+### 2.2 Protection des données
+- Copies multiples des données
+- Protection contre les pannes matérielles
+- Sauvegardes à chaud possibles
+
+### 2.3 Amélioration des performances
+Les lectures peuvent être réparties sur les nœuds secondaires, réduisant la charge du serveur primaire.
+
+### 2.4 Distribution géographique
+Les réplicas peuvent être déployés dans différentes zones géographiques afin de réduire la latence et de limiter l’impact des pannes de datacenter.
+
+---
+
+## 3. Architecture du Replica Set
+
+### 3.1 Vue d’ensemble
+- Architecture basée sur le modèle maître/esclave
+- Un seul primaire à un instant donné
+- Minimum recommandé : 3 membres pour un environnement de production
+
+### 3.2 Communication interne
+Les membres échangent des signaux réguliers (*heartbeats*) pour surveiller l’état du cluster et maintenir la synchronisation.
+
+---
+
+## 4. Le nœud primaire (Primary)
+
+Le primaire :
+- Est unique à un instant donné
+- Reçoit toutes les opérations d’écriture
+- Enregistre chaque opération dans l’**oplog** (journal des opérations)
+- Envoie des heartbeats aux secondaires
+
+---
+
+## 5. Les nœuds secondaires (Secondaries)
+
+Les secondaires :
+- Maintiennent une copie complète et synchronisée des données
+- Appliquent les opérations dans l’ordre chronologique de l’oplog
+- Peuvent répondre aux requêtes de lecture (si configuré)
+- Surveillent l’état du primaire
+- Peuvent être élus primaires en cas de panne
+
+---
+
+## 6. L’arbitre (Arbiter)
+
+### 6.1 Rôle
+L’arbitre est un membre léger du Replica Set qui :
+- Ne stocke aucune donnée
+- Participe uniquement aux votes lors des élections
+- Permet de maintenir un nombre impair de votants
+
+### 6.2 Contraintes
+- Ne peut jamais devenir primaire
+- Consomme très peu de ressources
+
+---
+
+## 7. Lecture et cohérence des données
+
+### 7.1 Lectures par défaut
+Par défaut, toutes les lectures sont dirigées vers le primaire afin de garantir la cohérence.
+
+### 7.2 Préférences de lecture
+MongoDB permet de configurer des préférences pour :
+- Répartir la charge de lecture
+- Réduire la pression sur le primaire
+- Améliorer les temps de réponse globaux
+
+---
+
+## 8. Mise en place d’un Replica Set
+
+### 8.1 Pré-requis
+- Plusieurs instances MongoDB
+- Un nom de Replica Set commun (ex. rs0)
+- Ports distincts pour chaque instance
+- Un répertoire de données par instance
+
+### 8.2 Démarrage des instances
+Chaque serveur est lancé avec :
+mongod --replSet rs0 --port <port> --dbpath <chemin_données>
+
+Exemples de répertoires :
+- /data/R0S1
+- /data/R0S2
+- /data/R0S3
+
+---
+
+## 9. Initialisation du Replica Set
+
+### 9.1 Connexion
+Connexion au premier serveur avec :
+mongosh --port 27018
+
+### 9.2 Initialisation
+La commande suivante transforme le serveur standalone en Replica Set :
+rs.initiate()
+
+---
+
+## 10. Ajout de membres secondaires
+
+Les membres secondaires sont ajoutés avec :
+rs.add("hostname:port")
+
+Chaque nouveau membre se synchronise automatiquement avec le primaire et participe aux élections.
+
+---
+
+## 11. Configuration du Replica Set
+
+### 11.1 Affichage de la configuration
+rs.conf()
+
+Informations clés :
+- Nom du Replica Set
+- Liste des membres
+- Priorité de chaque membre
+- Rôle (primaire, secondaire, arbitre)
+- Paramètres de monitoring (heartbeat)
+
+---
+
+## 12. Ajout et configuration d’un arbitre
+
+### 12.1 Démarrage de l’arbitre
+L’arbitre est lancé avec :
+mongod --replSet rs0 --port 30000 --dbpath /data/arb
+
+### 12.2 Règle d’écriture
+Avant l’ajout de l’arbitre, une règle d’écriture est définie :
+w = 1 (confirmation par le primaire uniquement)
+
+### 12.3 Ajout de l’arbitre
+rs.addArb("hostname:30000")
+
+---
+
+## 13. État et supervision du Replica Set
+
+### 13.1 Statut
+La commande suivante fournit un état complet du Replica Set :
+rs.status()
+
+Elle indique :
+- Le rôle de chaque membre
+- L’état de la réplication
+- La connectivité entre les serveurs
+
+---
+
+## 14. Test de la réplication et du failover
+
+### 14.1 Simulation de panne
+L’arrêt du serveur primaire déclenche automatiquement une élection.
+
+### 14.2 Élection automatique
+Un nouveau primaire est élu parmi les secondaires avec la participation de l’arbitre, assurant la continuité du service.

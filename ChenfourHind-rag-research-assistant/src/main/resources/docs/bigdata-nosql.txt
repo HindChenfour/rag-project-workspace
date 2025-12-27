@@ -1,0 +1,219 @@
+# Chapitre 3 — NoSQL (Not Only SQL)
+Auteur : Pr. Zainab OUFQIR
+
+## 1. Rappels sur les bases de données SQL
+
+### 1.1 Définition de SQL
+SQL signifie *Structured Query Language*. Il s’agit d’un langage utilisé par les systèmes de gestion de bases de données relationnelles (SGBDR).
+
+### 1.2 Caractéristiques principales
+- Données organisées en tables (lignes et colonnes)
+- Schéma strict et prédéfini
+- Relations entre tables via des clés étrangères
+- Support des opérations CRUD (Create, Read, Update, Delete)
+
+### 1.3 Jointures en SQL
+Les jointures permettent de combiner des données provenant de plusieurs tables afin d’exécuter des requêtes complexes.
+
+---
+
+## 2. Évolution et limites des bases SQL
+
+### 2.1 Historique
+- Années 1970 : apparition des bases relationnelles
+- Adoption massive dans les entreprises
+- Toujours largement utilisées aujourd’hui
+
+### 2.2 Architectures classiques
+Les SGBDR reposent généralement sur une architecture centralisée ou faiblement distribuée, avec communication via HTTP/JDBC entre serveurs applicatifs et base de données.
+
+### 2.3 Scalabilité verticale
+La montée en charge se fait par augmentation des ressources d’une seule machine (CPU, RAM, stockage).
+
+**Limite majeure** : plafonnement matériel et coûts élevés.
+
+### 2.4 Problèmes en contexte distribué
+- Données fortement liées placées sur un même nœud
+- Coût élevé des jointures
+- Difficulté à répartir les données sur plusieurs serveurs
+
+---
+
+## 3. Définition de NoSQL
+
+### 3.1 Signification
+NoSQL signifie *Not Only SQL*.
+
+### 3.2 Nature
+Systèmes de gestion de bases de données non relationnels.
+
+### 3.3 Objectifs
+- Gestion efficace de volumes massifs de données
+- Support des données non structurées et semi-structurées
+- Scalabilité horizontale native
+
+---
+
+## 4. Absence de jointures en NoSQL
+Les bases NoSQL ne supportent pas les jointures classiques.
+
+**Conséquence** :
+- Les relations sont gérées différemment (duplication, références, agrégation)
+- Les modèles sont adaptés aux besoins applicatifs spécifiques
+
+---
+
+## 5. Historique des bases NoSQL
+- Fin des années 2000 : apparition avec le Big Data et le Cloud
+- Adoption rapide pour les applications web à grande échelle
+- Solution dominante pour les systèmes distribués modernes
+
+---
+
+## 6. Types de bases de données NoSQL
+
+### 6.1 Bases clé–valeur
+Stockage sous forme de paires (clé, valeur).
+
+**Caractéristiques** :
+- Modèle simple
+- Très rapide
+- Accès direct par clé
+
+**Opérations** :
+- Create(key, value)
+- Read(key)
+- Update(key, value)
+- Delete(key)
+
+**Exemples** :
+Redis, Memcached, Amazon SimpleDB, Azure Cosmos DB
+
+---
+
+### 6.2 Bases orientées colonnes
+Stockage par colonnes plutôt que par lignes.
+
+**Avantages** :
+- Optimisées pour les agrégations et analyses massives
+- Très performantes pour l’analytique
+
+**Limites** :
+- Peu adaptées aux accès clé–valeur
+
+**Exemples** :
+BigTable, HBase, Spark SQL, Elasticsearch
+
+---
+
+### 6.3 Bases orientées documents
+Les données sont stockées sous forme de documents semi-structurés (JSON, XML, BSON).
+
+**Avantages** :
+- Récupération d’objets complexes en une seule opération
+- Flexibilité du schéma
+
+**Exemples** :
+MongoDB, Couchbase, DynamoDB, Cassandra
+
+---
+
+### 6.4 Bases orientées graphes
+Les relations sont représentées sous forme de graphes.
+
+**Cas d’usage** :
+- Réseaux sociaux
+- Recommandations
+- Analyse de graphes complexes
+
+**Exemples** :
+Neo4j, OrientDB, FlockDB
+
+---
+
+## 7. NoSQL et Big Data
+
+Les bases NoSQL répondent directement aux besoins du Big Data :
+
+- **Volume** : gestion de pétaoctets via la distribution
+- **Variété** : acceptation de données hétérogènes
+- **Vélocité** : lectures/écritures rapides en temps réel
+- **Distribution** : répartition automatique des données
+
+---
+
+## 8. Scalabilité horizontale
+
+### 8.1 Principe
+Ajout de serveurs pour répartir les données et la charge.
+
+### 8.2 Avantages
+- Gestion des pics de trafic
+- Haute disponibilité
+- Tolérance aux pannes
+
+---
+
+## 9. Pourquoi SQL existe toujours
+
+Les bases relationnelles restent incontournables pour :
+- Les jointures complexes
+- Les requêtes avancées de haut niveau
+- La gestion stricte de l’intégrité des données
+- La cohérence forte des transactions
+
+---
+
+## 10. Propriétés ACID
+
+ACID définit les garanties transactionnelles des bases SQL :
+
+- **Atomicité** : tout ou rien
+- **Cohérence** : respect des règles d’intégrité
+- **Isolation** : indépendance des transactions concurrentes
+- **Durabilité** : persistance des données validées
+
+---
+
+## 11. Limites d’ACID dans les systèmes distribués
+L’application stricte d’ACID dans un système distribué entraîne :
+- Synchronisation coûteuse
+- Latences élevées
+- Dégradation des performances
+
+---
+
+## 12. Modèle BASE (NoSQL)
+
+Pour pallier ces limites, NoSQL adopte BASE :
+- **Basically Available**
+- **Soft-state**
+- **Eventually consistent**
+
+Ce modèle privilégie la disponibilité et la performance au détriment de la cohérence immédiate.
+
+---
+
+## 13. Théorème de CAP
+
+Un système distribué ne peut garantir simultanément :
+- **Consistency**
+- **Availability**
+- **Partition tolerance**
+
+Il doit choisir au maximum deux de ces propriétés.
+
+### Combinaisons courantes
+- **CA** : bases relationnelles
+- **CP** : MongoDB
+- **AP** : systèmes hautement disponibles
+
+---
+
+## 14. Critères de choix d’une base NoSQL
+
+NoSQL est recommandé lorsque :
+- Les volumes de données sont massifs
+- Les données sont non structurées ou évolutives
+- La haute disponibilité est critique
+- La scalabilité horizontale est requise

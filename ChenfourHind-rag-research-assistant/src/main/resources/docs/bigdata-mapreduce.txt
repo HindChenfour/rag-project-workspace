@@ -1,0 +1,168 @@
+# Chapitre 2 — MapReduce
+Auteur : Pr. Zainab OUFQIR
+
+## 1. Le paradigme « Diviser pour Régner »
+
+### 1.1 Diviser
+Le problème initial est découpé en sous-problèmes plus petits et gérables.
+
+### 1.2 Régner
+Chaque sous-problème est résolu indépendamment.
+
+### 1.3 Combiner
+Les solutions partielles sont combinées pour produire la solution finale.
+
+---
+
+## 2. MapReduce comme extension du paradigme
+
+### 2.1 Diviser les données
+Les données massives sont découpées en blocs de taille fixe, adaptés aux capacités des nœuds du cluster.
+
+### 2.2 Distribuer
+Les blocs sont répartis sur différentes machines afin d’équilibrer la charge de travail.
+
+### 2.3 Régner en parallèle
+Chaque machine traite son lot de données en parallèle avec les autres.
+
+---
+
+## 3. Définition de MapReduce
+
+### 3.1 Modèle de programmation
+MapReduce est un modèle de programmation destiné au traitement de grands ensembles de données.
+
+### 3.2 Origine
+Développé par Google en 2004.
+
+### 3.3 Objectif
+Faciliter le traitement parallèle et distribué sur des clusters de machines.
+
+---
+
+## 4. Avantages du modèle MapReduce
+
+- **Scalabilité** : traitement efficace de volumes massifs de données
+- **Parallélisation** : exploitation de la puissance de calcul de multiples machines
+- **Simplicité** : abstraction de la complexité du traitement distribué
+- **Tolérance aux pannes** : gestion automatique des défaillances des nœuds
+
+---
+
+## 5. MapReduce et la programmation fonctionnelle
+
+MapReduce fournit une abstraction fonctionnelle basée sur deux opérations :
+- **Map**
+- **Reduce**
+
+Il applique le principe « Diviser, Distribuer et Régner » en décomposant le traitement en deux étapes distinctes.
+
+---
+
+## 6. L’opérateur Map
+
+### 6.1 Entrée
+Map prend en entrée une liste de données à traiter.
+
+### 6.2 Traitement
+Il applique une fonction de transformation à chaque élément.
+
+### 6.3 Sortie
+Il produit une nouvelle liste de paires (clé, valeur).
+
+### 6.4 Parallélisation
+Cette opération est naturellement parallélisable sur plusieurs machines.
+
+---
+
+## 7. L’opérateur Reduce
+
+### 7.1 Collecte
+Reduce rassemble les résultats intermédiaires produits par Map.
+
+### 7.2 Combinaison
+Il applique une fonction d’agrégation sur les valeurs associées à une même clé.
+
+### 7.3 Résultat final
+Il produit le résultat final du traitement.
+
+---
+
+## 8. Les ingrédients de MapReduce
+
+- Toutes les données sont structurées sous forme de paires **(clé, valeur)**
+- Deux fonctions fondamentales :
+  - `map(k, v) → [(k’, v’)]`
+  - `reduce(k’, [v1, v2, …]) → [(k’, v’)]`
+
+---
+
+## 9. Les étapes du traitement MapReduce
+
+1. **Split** : découpage des données en lots
+2. **Map** : transformation des paires (clé, valeur)
+3. **Shuffle & Sort** : regroupement et tri par clé
+4. **Reduce** : agrégation finale des résultats
+
+---
+
+## 10. Exemple 1 : WordCount
+
+### 10.1 Objectif
+Compter le nombre d’occurrences de chaque mot dans un corpus de texte.
+
+### 10.2 Étapes
+- **Split** : découper le texte en mots
+- **Map** : produire (mot, 1) pour chaque mot
+- **Shuffle** : regrouper par mot
+- **Reduce** : sommer les valeurs associées à chaque mot
+
+### 10.3 Résultat
+Une liste de paires (mot, nombre d’occurrences).
+
+---
+
+## 11. Exemple 2 : Multiplication matrice-vecteur
+
+### 11.1 Problème
+Multiplier une matrice A de grande taille (n×n) par un vecteur v.
+
+### 11.2 Représentation
+- Matrice A sous forme de triplets (i, j, A[i][j])
+- Vecteur v sous forme de paires (j, v[j])
+
+### 11.3 Map
+Transformation de chaque triplet en paire (i, A[i][j] × v[j])
+
+### 11.4 Shuffle
+Regroupement des valeurs par clé i.
+
+### 11.5 Reduce
+Somme des valeurs associées à chaque i pour produire le vecteur résultat.
+
+---
+
+## 12. Exemple 3 : Jointure de deux tables
+
+### 12.1 Contexte
+- Table des réalisateurs (id, informations)
+- Table des films (informations, id réalisateur)
+
+### 12.2 Objectif
+Lister les films réalisés par un réalisateur donné.
+
+### 12.3 Approche
+Utilisation d’une **Reduce-Side Join** :
+- **Map** : produire (clé de jointure, enregistrement)
+- **Shuffle & Sort** : regrouper par clé
+- **Reduce** : concaténer les enregistrements correspondants
+
+---
+
+## 13. Conclusion
+
+La conception d’un algorithme MapReduce suit les étapes suivantes :
+1. Définir une stratégie de découpage des données
+2. Choisir la clé adaptée au problème
+3. Implémenter la fonction Map
+4. Implémenter la fonction Reduce

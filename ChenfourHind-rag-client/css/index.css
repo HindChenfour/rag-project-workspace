@@ -1,0 +1,189 @@
+/* Main colors : #111F50, #2C1B6A */
+
+body {
+    margin: 0px;
+    padding: 0px;
+}
+
+@font-face {
+    font-family: 'dancing';
+    src: url('/fonts/DancingScript-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'poppins';
+    src: url('/fonts/Poppins-Light.ttf');
+}
+
+* {
+    font-family: poppins;
+}
+
+.container {
+    width: 100%;
+    /* background-color: rgb(248, 246, 255); */
+    background-color: rgb(85, 68, 140);
+    padding-bottom: 50px;
+
+}
+
+.welcome {
+    width: 100%;
+    height: 37vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(/images/city.jpg);
+    background-size: contain;
+    margin-bottom: 22px;
+}
+
+.welcome > h1 {
+    width: 80%;
+    height: 100%;
+    text-align: center;
+    color: rgb(251, 230, 162);
+    font-size: 55px;
+    letter-spacing: 5px;
+    font-family: dancing;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+.main-container {
+    width: 97%;
+    height: 75vh;
+    background-color: rgb(35, 18, 97);
+    border: 2px solid rgb(28, 15, 89);
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px;
+    border-radius: 6px;
+    margin-top: 50px;
+}
+
+.side-bar  {
+    width: 22%;
+    height: 99%;
+}
+
+.side-bar > h4 {
+    font-size: 17px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(227, 227, 242);
+    padding: 20px 0px;
+    padding-left: 20px;
+    color: white;
+    margin: 0px;
+    font-weight: lighter;
+    cursor: pointer;
+    letter-spacing: 2px;
+}
+
+.side-bar > h4:hover {
+    background-color: rgb(57, 34, 111);
+}
+
+
+.chat-container {
+    width: 77%;
+    height: 99%;
+    /* border: 3px solid rgb(52, 88, 153); */
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-image: url(/images/Wallpaper.jfif);
+    background-size: 20%;
+}
+
+.chat-box {
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+    background-color: rgba(54, 52, 153, 0.6);
+}
+
+.bot-message {
+    margin: 10px 15px;
+    margin-right: auto;
+    padding: 10px 20px;
+    width: fit-content;
+    max-width: 60%;
+    background-color: rgba(96, 100, 176, 0.8);
+    border-radius: 7px;
+    color: white;
+}
+
+#loading {
+    display: none;
+}
+
+.bot-message:first-child {
+    margin-top: 30px;
+}
+
+.prompt-message {
+    margin: 5px 15px;
+    margin-left: auto;
+    padding: 10px 20px;
+    width: fit-content;
+    max-width: 60%;
+    background-color: rgb(241, 242, 255);
+    border-radius: 7px;
+    border: 1px solid rgb(54, 52, 153);
+    color: rgb(71, 52, 153);
+}
+
+.prompt {
+    width: 100%;
+    height: 60px;
+    /* background-color: rgb(97, 87, 174); */
+    background-color: rgb(200, 200, 224);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 3px;
+}
+
+.prompt input {
+    margin-left: 15px;
+    background-color: inherit;
+    border: none;
+    border-bottom: 2px solid rgb(161, 153, 212);
+    border-radius: 8px;
+    outline: none;
+    color: rgb(97, 87, 174);
+    width: 85%;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.prompt > div {
+    width: 30px;
+    height: 30px;
+    overflow: hidden;
+    background-color: rgb(176, 166, 210);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    border: 1px solid rgb(161, 158, 223)
+}
+
+.prompt > div:hover {
+    background-color: rgb(194, 182, 218);
+    cursor: pointer;
+}
+
+.prompt img {
+    width: 20px;
+}
